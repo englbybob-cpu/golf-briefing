@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golf briefing</title>
+<style>
+:root{--bg:#f4f6f8;--fg:#14202b;--mut:#556575;--line:#cfd8e0;--acc:#1f6b45;--on:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161d;--fg:#e8eef3;--mut:#9badbd;--line:#2a3947;--acc:#7fce9f;--on:#0f161d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Georgia,serif;line-height:1.2;margin:0}
+h2{font-size:1.25rem}
+p{margin:6px 0}.m{color:var(--mut);font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--fg)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+article{padding:16px 0;border-top:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+</style>
+<main><h1>Golf briefing</h1><p class="m" id="updated"></p><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
+<script>
+const D=__DATA__;
+const when=t=>new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+document.getElementById("updated").textContent="Last updated "+when(__UPDATED__);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function show(r){
+  const seen=new Set();
+  const items=D.filter(d=>r==="All"||d.r===r).sort((a,b)=>b.t-a.t).filter(d=>!seen.has(d.h)&&seen.add(d.h));
+  list.replaceChildren(...items.map(d=>{
+    const a=el("article"),l=el("a"),h=el("h2",d.h);
+    l.href=d.u;l.target="_blank";l.rel="noopener";l.append(h);
+    a.append(el("p",d.o+" · "+when(d.t),"m"),l);
+    if(d.s)a.append(el("p",d.s));
+    return a;
+  }));
+  for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===r);
+}
+for(const r of ["All",...new Set(D.map(d=>d.r))]){const b=el("button",r);b.onclick=()=>show(r);nav.append(b)}
+show("All");
+</script>
+</html>
