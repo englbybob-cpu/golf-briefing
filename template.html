@@ -22,9 +22,14 @@ a{color:inherit;text-decoration:none}
 #track span{margin-right:32px}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#ticker{overflow-x:auto}#track{animation:none}#track .copy{display:none}}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.9rem}
+article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px}
 </style>
 <div id="ticker" aria-label="Tour scores, tap to pause">Loading scores…</div>
-<main><h1>Golf briefing</h1><p class="m" id="updated"></p><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
+<main><h1>Golf briefing</h1><p class="m" id="updated"></p><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p></details><details><summary>Golf on Instagram</summary><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a></p></details><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
 <script>
 const D=__DATA__;
 const when=t=>new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -36,6 +41,7 @@ function show(r){
   list.replaceChildren(...items.map(d=>{
     const a=el("article"),l=el("a"),h=el("h2",d.h);
     l.href=d.u;l.target="_blank";l.rel="noopener";l.append(h);
+    if(d.i){const img=el("img");img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();img.src=d.i;a.append(img);}
     a.append(el("p",d.o+" · "+when(d.t),"m"),l);
     if(d.s)a.append(el("p",d.s));
     return a;
