@@ -27,9 +27,25 @@ summary{font-weight:600;cursor:pointer}
 details p{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.9rem}
 article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px}
+/* colour scheme: fairway green, flag yellow, cream */
+:root{--bg:#f6f3e8;--card:#fffdf7;--fg:#14291f;--mut:#56685c;--line:#ddd8c4;--acc:#14603c;--on:#fff;--deep:#0d3b2a;--flag:#f2c14e;--cream:#f8f4e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a13;--card:#12261c;--fg:#eef2e6;--mut:#a3b5a8;--line:#274033;--acc:#8fd6a5;--on:#0b1a13;--deep:#06291c}}
+#ticker{background:var(--deep);color:var(--cream);border-bottom:3px solid var(--flag)}
+header{background:linear-gradient(135deg,var(--deep),#1d6b45);color:var(--cream);padding:24px 16px}
+header div{max-width:640px;margin:auto}
+header h1{font-size:2.2rem}
+header h1::after{content:"";display:block;width:56px;height:4px;background:var(--flag);margin-top:8px}
+header .m{color:var(--cream)}
+main{padding-top:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+summary{color:var(--acc)}
+.pill,button{background:var(--card)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+article .m{color:var(--acc);font-weight:600}
 </style>
 <div id="ticker" aria-label="Tour scores, tap to pause">Loading scores…</div>
-<main><h1>Golf briefing</h1><p class="m" id="updated"></p><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p></details><details><summary>Golf on Instagram</summary><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a></p></details><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
+<header><div><h1>Golf briefing</h1><p class="m" id="updated"></p></div></header>
+<main><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p></details><details><summary>Golf on Instagram</summary><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a></p></details><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
 <script>
 const D=__DATA__;
 const when=t=>new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
