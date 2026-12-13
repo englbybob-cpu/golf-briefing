@@ -42,16 +42,39 @@ summary{color:var(--acc)}
 .pill,button{background:var(--card)}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 article .m{color:var(--acc);font-weight:600}
+#money{margin-bottom:12px}
+#money p{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <div id="ticker" aria-label="Tour scores, tap to pause">Loading scores…</div>
 <header><div><h1>Golf briefing</h1><p class="m" id="updated"></p></div></header>
-<main><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p></details><details><summary>Golf on Instagram</summary><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a></p></details><details><summary>World rankings</summary><p><a class="pill" href="https://www.owgr.com/current-world-ranking" target="_blank" rel="noopener">Men's world ranking</a><a class="pill" href="https://www.lpga.com/stats-and-rankings/rolex/rolex-womens-world-golf-rankings" target="_blank" rel="noopener">Women's world ranking</a><a class="pill" href="https://www.wagr.com/mens-ranking" target="_blank" rel="noopener">Men's amateur ranking</a><a class="pill" href="https://www.wagr.com/womens-ranking" target="_blank" rel="noopener">Women's amateur ranking</a></p></details><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
+<main><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p></details><details><summary>Golf on Instagram</summary><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a></p></details><details><summary>World rankings</summary><p><a class="pill" href="https://www.owgr.com/current-world-ranking" target="_blank" rel="noopener">Men's world ranking</a><a class="pill" href="https://www.lpga.com/stats-and-rankings/rolex/rolex-womens-world-golf-rankings" target="_blank" rel="noopener">Women's world ranking</a><a class="pill" href="https://www.wagr.com/mens-ranking" target="_blank" rel="noopener">Men's amateur ranking</a><a class="pill" href="https://www.wagr.com/womens-ranking" target="_blank" rel="noopener">Women's amateur ranking</a></p></details><nav id="nav" aria-label="Filters"></nav><section id="money" hidden></section><div id="list"></div></main>
 <script>
 const D=__DATA__;
 const when=t=>new Date(t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 document.getElementById("updated").textContent="Last updated "+when(__UPDATED__);
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const PGA=["PGA Tour money list","https://www.pgatour.com/stats/detail/109"];
+const DP=["DP World Tour: how McIlroy won the Race to Dubai","https://www.europeantour.com/dpworld-tour/rolex/news/articles/detail/rory-mcilroy-wins-eighth-race-to-dubai-after-final-day-thriller/"];
+const LET=["Ladies European Tour Order of Merit","https://ladieseuropeantour.com/order-of-merit?id=2026&oom=PT"];
+const MONEY={
+  "USA":[PGA,["LPGA season (Wikipedia)","https://en.wikipedia.org/wiki/2026_LPGA_Tour"]],
+  "UK & Ireland":[DP,LET],
+  "Europe":[DP,LET],
+  "Asia":[["Asian Tour website","https://www.asiantour.com/"],["Japan Golf Tour statistics","https://www.jgto.org/pc/TourStatsEng.do"]],
+  "Australasia":[["PGA Tour of Australasia (Wikipedia)","https://en.wikipedia.org/wiki/PGA_Tour_of_Australasia"]],
+  "Africa":[["Sunshine Tour (Wikipedia)","https://en.wikipedia.org/wiki/Sunshine_Tour"]]
+};
+function money(r){
+  const box=document.getElementById("money"),links=MONEY[r];
+  box.hidden=!links;
+  if(!links)return;
+  box.replaceChildren(el("h2","Money lists and standings"));
+  const p=el("p");
+  for(const [name,url] of links){const a=el("a",name,"pill");a.href=url;a.target="_blank";a.rel="noopener";p.append(a)}
+  box.append(p);
+}
 function show(r){
+  money(r);
   const seen=new Set();
   const items=D.filter(d=>r==="All"||d.r===r).sort((a,b)=>b.t-a.t).filter(d=>!seen.has(d.h)&&seen.add(d.h));
   list.replaceChildren(...items.map(d=>{
