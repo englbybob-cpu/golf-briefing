@@ -16,7 +16,14 @@ button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 article{padding:16px 0;border-top:1px solid var(--line)}
 a{color:inherit;text-decoration:none}
+#ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+#track{display:inline-block;padding-left:16px;animation:roll linear infinite}
+#track.paused{animation-play-state:paused}
+#track span{margin-right:32px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#ticker{overflow-x:auto}#track{animation:none}#track .copy{display:none}}
 </style>
+<div id="ticker" aria-label="Tour scores, tap to pause">Loading scores…</div>
 <main><h1>Golf briefing</h1><p class="m" id="updated"></p><nav id="nav" aria-label="Filters"></nav><div id="list"></div></main>
 <script>
 const D=__DATA__;
@@ -37,5 +44,40 @@ function show(r){
 }
 for(const r of ["All",...new Set(D.map(d=>d.r))]){const b=el("button",r);b.onclick=()=>show(r);nav.append(b)}
 show("All");
+const TOURS={pga:"PGA Tour",eur:"DP World Tour",lpga:"LPGA",liv:"LIV","champions-tour":"Champions",ntw:"Korn Ferry"};
+function line(tour,e){
+  const state=e.status?.type?.state, name=e.status?.type?.name||"";
+  if(/CANCEL|POSTPONE/.test(name))return null;
+  const day=864e5, start=Date.parse(e.date), end=Date.parse(e.endDate||e.date);
+  if(state==="pre")return start-Date.now()<7*day?{rank:2,text:tour+": "+e.name+" starts "+new Date(start).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}:null;
+  if(state==="post"&&Date.now()-end>8*day)return null;
+  const top=[...(e.competitions?.[0]?.competitors||[])].sort((a,b)=>a.order-b.order).slice(0,state==="in"?5:3)
+    .map(c=>{const n=c.athlete?.shortName||c.team?.displayName;return n&&n+" "+(c.score??"")}).filter(Boolean);
+  if(!top.length)return null;
+  return {rank:state==="in"?0:1,text:(state==="in"?"LIVE ":"Final ")+tour+", "+e.name+": "+top.join(" · ")};
+}
+async function scores(){
+  let ok=0;
+  const found=await Promise.all(Object.entries(TOURS).map(async([id,tour])=>{
+    try{
+      const r=await fetch("https://site.api.espn.com/apis/site/v2/sports/golf/"+id+"/scoreboard",{cache:"no-store"});
+      if(!r.ok)return[];
+      const d=await r.json();ok++;
+      return (d.events||[]).map(e=>line(tour,e)).filter(Boolean);
+    }catch{return[]}
+  }));
+  const lines=found.flat().sort((a,b)=>a.rank-b.rank);
+  const box=document.getElementById("ticker");
+  if(!lines.length){box.textContent=ok?"No tour events this week.":"Scores are unavailable right now.";return}
+  const text=lines.map(l=>l.text).join("|");
+  if(box.dataset.text===text)return;
+  box.dataset.text=text;
+  const track=el("div");track.id="track";
+  for(const copy of [false,true])for(const l of lines)track.append(el("span",l.text,copy?"copy":""));
+  box.replaceChildren(track);
+  track.style.animationDuration=Math.max(20,track.scrollWidth/2/60)+"s";
+  box.onclick=()=>track.classList.toggle("paused");
+}
+scores();setInterval(scores,60000);
 </script>
 </html>
