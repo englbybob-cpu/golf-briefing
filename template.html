@@ -26,7 +26,6 @@ details{border-top:1px solid var(--line);padding:10px 0}
 summary{font-weight:600;cursor:pointer}
 details p{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.9rem}
-article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px}
 /* colour scheme: fairway green, flag yellow, cream */
 :root{--bg:#f6f3e8;--card:#fffdf7;--fg:#14291f;--mut:#56685c;--line:#ddd8c4;--acc:#14603c;--on:#fff;--deep:#0d3b2a;--flag:#f2c14e;--cream:#f8f4e6}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1a13;--card:#12261c;--fg:#eef2e6;--mut:#a3b5a8;--line:#274033;--acc:#8fd6a5;--on:#0b1a13;--deep:#06291c}}
@@ -80,9 +79,7 @@ function show(r){
   list.replaceChildren(...items.map(d=>{
     const a=el("article"),l=el("a"),h=el("h2",d.h);
     l.href=d.u;l.target="_blank";l.rel="noopener";l.append(h);
-    if(d.i){const img=el("img");img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.remove();img.src=d.i;a.append(img);}
     a.append(el("p",d.o+" · "+when(d.t),"m"),l);
-    if(d.s)a.append(el("p",d.s));
     return a;
   }));
   for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===r);
