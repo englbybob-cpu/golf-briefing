@@ -1,5 +1,5 @@
 """Fetch golf headlines and write _site/index.html. Uses only the standard library."""
-import betting, html, json, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import html, json, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -78,4 +78,3 @@ if __name__ == "__main__":
     out = Path("_site")
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(render(stories), encoding="utf-8")
-    betting.build(out)
