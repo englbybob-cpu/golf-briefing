@@ -28,6 +28,24 @@ FEEDS = [
 ]
 PER_FEED = 12
 
+# A region tab keeps only headlines that name a place or tour from that region (case matters).
+PLACES = {
+    "USA": r"USA?\b|U\.S\.|United States|America[ns]?\b|USGA|LPGA(?! of)|PGA Tour(?! Champions| of| Americas)|Florida|California|Texas|Arizona|Georgia|Carolina|Hawaii|New York|Augusta|Pebble Beach|Sawgrass",
+    "UK & Ireland": r"UK\b|Britain|British|England|English|Scotland|Scot(s|tish)?\b|Wales|Welsh|Ireland|Irish|Ulster|St Andrews|Wentworth|Belfry|Royal Portrush",
+    "Europe": r"Europe(an)?\b|DP World Tour|France|French|Spain|Spanish|Italy|Italian|German|Sweden|Swed(e|ish)\b|Denmark|Dan(e|ish)\b|Norw(ay|egian)|Netherlands|Dutch|Belgi(um|an)|Austria|Swiss|Switzerland|Portug(al|uese)|Czech|Poland|Polish|Finland|Finnish",
+    "Asia": r"Asian?\b|Japan(ese)?\b|Korean?\b|India[n]?\b|Thai(land)?\b|Chin(a|ese)\b|Hong Kong|Macau|Singapore|Malaysia|Indonesia|Philippines?|Filipino|Vietnam|Taiwan",
+    "Thailand": r"Thai(land)?\b|Bangkok|Hua Hin|Pattaya|Phuket|Chiang Mai|Khon Kaen",
+    "Australasia": r"Australia|Aussie|New Zealand|Kiwi|Queensland|Victorian?\b|New South Wales|NSW\b|Tasmania|Sydney|Melbourne|Brisbane|Perth\b|Adelaide|Auckland",
+    "Africa": r"Africa|Sunshine (Ladies )?Tour|Kenya|Nigeria|Ghana|Uganda|Zimbabwe|Zambia|Botswana|Namibia|Morocc|Egypt|Mauritius|Johannesburg|Cape Town|Durban|Nedbank|Sun City",
+}
+
+def in_region(region, title):
+    if region not in PLACES:
+        return True
+    if region == "UK & Ireland":
+        title = title.replace("New South Wales", "")
+    return re.search(r"\b(?:" + PLACES[region] + ")", title) is not None
+
 def clean(text):
     text = re.sub(r"<[^>]*>", " ", html.unescape(text or ""))
     return " ".join(html.unescape(text).split())
@@ -45,7 +63,7 @@ def parse(xml, region, source):
             when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
             continue
-        if title and link.startswith("https://"):
+        if title and link.startswith("https://") and in_region(region, title):
             items.append(dict(r=region, h=title, o=outlet or "Source", u=link, t=when.timestamp()))
     cutoff = (datetime.now(timezone.utc) - timedelta(days=8)).timestamp()
     items = [i for i in items if i["t"] >= cutoff]
