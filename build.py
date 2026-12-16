@@ -17,11 +17,12 @@ FEEDS = [
     ("Top", "Golf Monthly", "https://www.golfmonthly.com/feeds.xml"),
     ("Top", "Golf Today", "https://golftoday.co.uk/feed/"),
     ("Amateur", None, google('"amateur golf" OR "amateur championship golf" OR "Walker Cup" OR "Curtis Cup"')),
-    ("Senior", None, google('"PGA Tour Champions" OR "Legends Tour golf" OR "Senior Open golf" OR "senior golf championship"')),
+    ("Senior", None, google('"PGA Tour Champions" OR "Legends Tour golf" OR "Senior Open golf" OR "senior golf championship" OR "Thai senior golf" OR "Japan senior golf"')),
     ("USA", None, google('golf "PGA Tour" OR "LPGA"')),
     ("UK & Ireland", None, google("golf England OR Scotland OR Wales OR Ireland")),
     ("Europe", None, google('golf "DP World Tour" OR "Ladies European Tour"')),
     ("Asia", None, google('golf Japan OR Korea OR India OR Thailand OR "Asian Tour"')),
+    ("Thailand", None, google('"All Thailand Golf Tour" OR "Thailand golf" OR "Thai golfer"')),
     ("Australasia", None, google('golf Australia OR "New Zealand"')),
     ("Africa", None, google('golf "South Africa" OR "Sunshine Tour" OR Kenya')),
 ]
