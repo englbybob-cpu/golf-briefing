@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golf briefing: betting</title>
+<style>
+:root{--bg:#f4f6f8;--fg:#14202b;--mut:#556575;--line:#cfd8e0;--acc:#1f6b45;--on:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161d;--fg:#e8eef3;--mut:#9badbd;--line:#2a3947;--acc:#7fce9f;--on:#0f161d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Georgia,serif;line-height:1.2;margin:0}
+h2{font-size:1.25rem}
+p{margin:6px 0}.m{color:var(--mut);font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:none;color:var(--fg)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+article{padding:16px 0;border-top:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+/* colour scheme: fairway green, flag yellow, cream */
+:root{--bg:#f6f3e8;--card:#fffdf7;--fg:#14291f;--mut:#56685c;--line:#ddd8c4;--acc:#14603c;--on:#fff;--deep:#0d3b2a;--flag:#f2c14e;--cream:#f8f4e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a13;--card:#12261c;--fg:#eef2e6;--mut:#a3b5a8;--line:#274033;--acc:#8fd6a5;--on:#0b1a13;--deep:#06291c}}
+header{background:linear-gradient(135deg,var(--deep),#1d6b45);color:var(--cream);padding:24px 16px}
+header div{max-width:640px;margin:auto}
+header a{color:var(--flag)}
+button{background:var(--card)}
+section{margin-bottom:20px}
+h3{font-size:1.05rem;margin:2px 0 6px}
+article,details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+article a{color:var(--acc);font-weight:600;text-decoration:underline}
+summary{font-weight:600;cursor:pointer;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-top:12px}
+</style>
+<header><div><p><a href="./">&larr; Golf news</a></p><h1>Betting</h1><p>Upcoming tournaments by where they are played</p></div></header>
+<main><nav id="nav" aria-label="Areas"></nav>
+__BODY__
+<footer class="m"><p>18+ only. Please gamble responsibly. National Gambling Helpline: 0808 8020 133 (free, 24 hours).</p></footer></main>
+<script>
+const areas=[...document.querySelectorAll("section[data-area]")],nav=document.getElementById("nav");
+function show(a){
+  for(const s of areas)s.hidden=a!=="All"&&s.dataset.area!==a;
+  for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===a);
+}
+for(const a of ["All",...areas.map(s=>s.dataset.area)]){const b=document.createElement("button");b.textContent=a;b.onclick=()=>show(a);nav.append(b)}
+show("All");
+</script>
+</html>
