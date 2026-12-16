@@ -28,7 +28,7 @@ FEEDS = [
 ]
 PER_FEED = 12
 
-# A region tab keeps only headlines that name a place or tour from that region (case matters).
+# A region tab shows only headlines that name a place or tour from that region (case matters).
 PLACES = {
     "USA": r"USA?\b|U\.S\.|United States|America[ns]?\b|USGA|LPGA(?! of)|PGA Tour(?! Champions| of| Americas)|Florida|California|Texas|Arizona|Georgia|Carolina|Hawaii|New York|Augusta|Pebble Beach|Sawgrass",
     "UK & Ireland": r"UK\b|Britain|British|England|English|Scotland|Scot(s|tish)?\b|Wales|Welsh|Ireland|Irish|Ulster|St Andrews|Wentworth|Belfry|Royal Portrush",
@@ -63,11 +63,15 @@ def parse(xml, region, source):
             when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
             continue
-        if title and link.startswith("https://") and in_region(region, title):
+        if title and link.startswith("https://"):
             items.append(dict(r=region, h=title, o=outlet or "Source", u=link, t=when.timestamp()))
     cutoff = (datetime.now(timezone.utc) - timedelta(days=8)).timestamp()
     items = [i for i in items if i["t"] >= cutoff]
-    return sorted(items, key=lambda i: i["t"], reverse=True)[:PER_FEED]
+    items.sort(key=lambda i: i["t"], reverse=True)
+    own = [i for i in items if in_region(region, i["h"])][:PER_FEED]
+    # The rest move to whichever region the headline does name, or to Top if it names none.
+    moved = [i for i in items if not in_region(region, i["h"])][:PER_FEED]
+    return own + [dict(i, r=r) for i in moved for r in [p for p in PLACES if in_region(p, i["h"])] or ["Top"]]
 
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": "golf-briefing/1.0"})
