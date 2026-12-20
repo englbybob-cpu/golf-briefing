@@ -57,6 +57,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 article .m{color:var(--acc);font-weight:600}
 #money{margin-bottom:12px}
 #money p{display:flex;flex-wrap:wrap;gap:8px}
+#money p+h2{margin-top:16px}
 #tools{margin-bottom:12px}
 #tools .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 input,select{font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--fg)}
@@ -86,14 +87,25 @@ const MONEY={
   "Australasia":[["PGA Tour of Australasia (Wikipedia)","https://en.wikipedia.org/wiki/PGA_Tour_of_Australasia"]],
   "Africa":[["Sunshine Tour Order of Merit","https://sunshinetour.com/oom?id=226S&value=FT"]]
 };
+const CH=["Challenge Tour (HotelPlanner Tour) rankings","https://www.europeantour.com/challenge-tour/rankings/overview"];
+const MINI={
+  "USA":[["Korn Ferry Tour points list","https://pgatour.com/korn-ferry-tour/pointslist/overview"],["PGA Tour Americas points list","https://www.pgatour.com/americas/pointslist/overview"],["Epson Tour rankings (LPGA)","https://epsontour.com/race-for-the-card/rankings"]],
+  "UK & Ireland":[CH],
+  "Europe":[CH],
+  "Asia":[["Asian Development Tour","https://www.asiantour.com/adt"],["Japan Abema Tour schedule","https://www.jgto.org/pc/ChallengeScheduleEng.do"]]
+};
 function money(r){
-  const box=document.getElementById("money"),links=MONEY[r];
-  box.hidden=!links;
-  if(!links)return;
-  box.replaceChildren(el("h2","Money lists and standings"));
-  const p=el("p");
-  for(const [name,url] of links){const a=el("a",name,"pill");a.href=url;a.target="_blank";a.rel="noopener";p.append(a)}
-  box.append(p);
+  const box=document.getElementById("money"),links=MONEY[r],mini=MINI[r];
+  box.hidden=!links&&!mini;
+  if(box.hidden)return;
+  box.replaceChildren();
+  for(const [title,list] of [["Money lists and standings",links],["Mini tours and development tours",mini]]){
+    if(!list)continue;
+    box.append(el("h2",title));
+    const p=el("p");
+    for(const [name,url] of list){const a=el("a",name,"pill");a.href=url;a.target="_blank";a.rel="noopener";p.append(a)}
+    box.append(p);
+  }
 }
 const $=id=>document.getElementById(id);
 const store={
