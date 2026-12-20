@@ -16,13 +16,13 @@ Without either, the app still works but shows a browser address bar at the top.
 
 ## Steps
 1. Go to https://www.pwabuilder.com and enter the site address.
-2. Choose Android, then Google Play. Use package ID like `io.github.englbybob.golfbriefing` (cannot change later), app name "Golf briefing", short name "GB".
+2. Choose Android, then Google Play. Use package ID like `io.github.englbybob.golfbriefing` (cannot change later), app name "Golf briefing", short name "Golf Briefing".
 3. Let it generate the signing key. KEEP the key file and passwords somewhere safe; losing them means you cannot update the app.
 4. Download the package. It includes an `assetlinks.json` snippet with your key fingerprint: put that in the root file from the section above.
 5. In Play Console, create the app, upload the `.aab` file, then fill in the listing below.
 
 ## Listing text
-**App name:** Golf briefing (GB)
+**App name:** Golf Briefing
 **Short description (80 chars max):** Free golf headlines from around the world, updated every 3 hours.
 **Full description:**
 Golf briefing is a free, simple way to keep up with golf. Headlines from around the world are refreshed every 3 hours, with live tour scores in a scrolling strip at the top.

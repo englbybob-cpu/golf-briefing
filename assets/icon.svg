@@ -16,13 +16,22 @@
   <circle cx="256" cy="256" r="178" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 970" transform="rotate(-100 256 256)"/>
   <circle cx="392" cy="141" r="24" fill="url(#ball)"/>
   <!-- main ball -->
-  <circle cx="256" cy="270" r="128" fill="#06261a" opacity=".35" transform="translate(0 10)"/>
-  <circle cx="256" cy="256" r="128" fill="url(#ball)"/>
-  <g fill="#c3c8bb" opacity=".8">
-    <circle cx="190" cy="190" r="5"/><circle cx="222" cy="168" r="5"/><circle cx="262" cy="160" r="5"/><circle cx="302" cy="170" r="5"/>
-    <circle cx="336" cy="196" r="5"/><circle cx="168" cy="226" r="5"/><circle cx="350" cy="240" r="5"/>
-    <circle cx="170" cy="290" r="5"/><circle cx="352" cy="290" r="5"/><circle cx="190" cy="328" r="5"/><circle cx="330" cy="332" r="5"/>
-    <circle cx="224" cy="352" r="5"/><circle cx="288" cy="356" r="5"/>
-  </g>
-  <text x="256" y="298" text-anchor="middle" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-weight="900" font-size="132" letter-spacing="-4" fill="#14603c">GB</text>
+  <circle cx="256" cy="270" r="140" fill="#06261a" opacity=".35" transform="translate(0 10)"/>
+  <circle cx="256" cy="256" r="140" fill="url(#ball)"/>
+<g stroke="#0d3b2a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <!-- legs: front leg straight, back leg up on toe -->
+  <path d="M252 258 L272 306 L274 354" stroke-width="22"/>
+  <path d="M244 258 L228 312 L208 348" stroke-width="22"/>
+  <!-- torso arched back through the finish -->
+  <path d="M262 184 L246 260" stroke-width="34"/>
+  <!-- arms folded up behind the head, club hanging down the back -->
+  <path d="M264 190 L292 160 L264 138" stroke-width="14"/>
+  <path d="M266 138 L190 196 L150 262" stroke-width="6"/>
+  <path d="M138 258 L160 270" stroke-width="12"/>
+  <!-- ground -->
+  <path d="M150 366 L352 366" stroke-width="5" opacity=".55"/>
+</g>
+<circle cx="270" cy="156" r="17" fill="#0d3b2a"/>
+<!-- ball flight toward the orbiting ball -->
+<path d="M318 150 Q350 140 372 142" stroke="#0d3b2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/>
 </svg>

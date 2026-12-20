@@ -93,12 +93,12 @@ def collect(get=fetch):
 def write_app_files(out):
     """Files that let people install the page to their home screen."""
     (out / "manifest.webmanifest").write_text(json.dumps({
-        "name": "Golf briefing", "short_name": "GB", "id": "./", "start_url": "./", "scope": "./",
+        "name": "Golf briefing", "short_name": "Golf Briefing", "id": "./", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#0d3b2a", "theme_color": "#0d3b2a",
         "icons": [
-            {"src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png"},
-            {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png"},
-            {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": "icon-192.png?v=4", "sizes": "192x192", "type": "image/png"},
+            {"src": "icon-512.png?v=4", "sizes": "512x512", "type": "image/png"},
+            {"src": "icon-512.png?v=4", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]}), encoding="utf-8")
     for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html"):
         shutil.copy(Path(__file__).with_name("assets") / name, out / name)
