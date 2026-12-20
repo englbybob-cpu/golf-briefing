@@ -100,7 +100,7 @@ def write_app_files(out):
             {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png"},
             {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]}), encoding="utf-8")
-    for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+    for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html"):
         shutil.copy(Path(__file__).with_name("assets") / name, out / name)
 
 def render(stories):
