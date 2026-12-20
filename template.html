@@ -94,18 +94,24 @@ const MINI={
   "Europe":[CH],
   "Asia":[["Asian Development Tour","https://www.asiantour.com/adt"],["Japan Abema Tour schedule","https://www.jgto.org/pc/ChallengeScheduleEng.do"]]
 };
+const WORLD=[["Men's world ranking (OWGR)","https://www.owgr.com/current-world-ranking"],["Women's world ranking (Rolex)","https://www.rolexrankings.com/rankings"]];
+const RANK={
+  "USA":[["FedExCup standings","https://www.pgatour.com/fedexcup"],["LPGA Race to the CME Globe","https://www.lpga.com/stats-and-rankings/race-to-cme-globe/rankings"]],
+  "UK & Ireland":[["Race to Dubai rankings","https://www.europeantour.com/dpworld-tour/rankings/overview/"]],
+  "Europe":[["Race to Dubai rankings","https://www.europeantour.com/dpworld-tour/rankings/overview/"]],
+  "Asia":[["Asian Tour Order of Merit","https://www.asiantour.com/oom/rankings"]]
+};
 function money(r){
-  const box=document.getElementById("money"),links=MONEY[r],mini=MINI[r];
-  box.hidden=!links&&!mini;
-  if(box.hidden)return;
+  const box=document.getElementById("money");
   box.replaceChildren();
-  for(const [title,list] of [["Money lists and standings",links],["Mini tours and development tours",mini]]){
+  for(const [title,list] of [["Money lists and standings",MONEY[r]],["Mini tours and development tours",MINI[r]],["Rankings and stats",[...(RANK[r]||[]),...WORLD]]]){
     if(!list)continue;
     box.append(el("h2",title));
     const p=el("p");
     for(const [name,url] of list){const a=el("a",name,"pill");a.href=url;a.target="_blank";a.rel="noopener";p.append(a)}
     box.append(p);
   }
+  box.hidden=false;
 }
 const $=id=>document.getElementById(id);
 const store={
