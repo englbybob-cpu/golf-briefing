@@ -90,6 +90,41 @@ def collect(get=fetch):
             print(f"FAILED {region} / {source or 'Google News'}: {error}")
     return stories
 
+def png(size):
+    """Plain PNG icon (green square, white ball, yellow flag) using only the standard library."""
+    import struct, zlib
+    cx, cy, r = size * .5, size * .58, size * .26
+    rows = bytearray()
+    for y in range(size):
+        rows.append(0)
+        for x in range(size):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                px = (255, 255, 255)
+            elif size * .47 <= x <= size * .5 and size * .12 <= y <= cy - r * .5:
+                px = (255, 255, 255)
+            elif size * .5 < x <= size * .74 and size * .12 <= y <= size * .26 and (y - size * .12) <= (size * .74 - x) * .6:
+                px = (242, 193, 78)
+            else:
+                px = (13, 59, 42)
+            rows += bytes(px)
+    def chunk(tag, body):
+        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
+
+def write_app_files(out):
+    """Files that let people install the page to their home screen."""
+    (out / "manifest.webmanifest").write_text(json.dumps({
+        "name": "Golf briefing", "short_name": "Golf", "start_url": "./", "scope": "./",
+        "display": "standalone", "background_color": "#0d3b2a", "theme_color": "#0d3b2a",
+        "icons": [
+            {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ]}), encoding="utf-8")
+    (out / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0d3b2a"/><rect x="47" y="12" width="3" height="40" fill="#fff"/><path d="M50 12h24l-6 8 6 8H50z" fill="#f2c14e"/><circle cx="50" cy="58" r="26" fill="#fff"/></svg>', encoding="utf-8")
+    for name, size in (("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180)):
+        (out / name).write_bytes(png(size))
+
 def render(stories):
     data = json.dumps(stories, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
@@ -103,3 +138,4 @@ if __name__ == "__main__":
     out = Path("_site")
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(render(stories), encoding="utf-8")
+    write_app_files(out)
