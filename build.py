@@ -1,5 +1,5 @@
 """Fetch golf headlines and write _site/index.html. Uses only the standard library."""
-import html, json, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import html, json, re, shutil, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -90,27 +90,6 @@ def collect(get=fetch):
             print(f"FAILED {region} / {source or 'Google News'}: {error}")
     return stories
 
-def png(size):
-    """Plain PNG icon (green square, white ball, yellow flag) using only the standard library."""
-    import struct, zlib
-    cx, cy, r = size * .5, size * .58, size * .26
-    rows = bytearray()
-    for y in range(size):
-        rows.append(0)
-        for x in range(size):
-            if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
-                px = (255, 255, 255)
-            elif size * .47 <= x <= size * .5 and size * .12 <= y <= cy - r * .5:
-                px = (255, 255, 255)
-            elif size * .5 < x <= size * .74 and size * .12 <= y <= size * .26 and (y - size * .12) <= (size * .74 - x) * .6:
-                px = (242, 193, 78)
-            else:
-                px = (13, 59, 42)
-            rows += bytes(px)
-    def chunk(tag, body):
-        return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body))
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
-
 def write_app_files(out):
     """Files that let people install the page to their home screen."""
     (out / "manifest.webmanifest").write_text(json.dumps({
@@ -121,9 +100,8 @@ def write_app_files(out):
             {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
             {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]}), encoding="utf-8")
-    (out / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0d3b2a"/><rect x="47" y="12" width="3" height="40" fill="#fff"/><path d="M50 12h24l-6 8 6 8H50z" fill="#f2c14e"/><circle cx="50" cy="58" r="26" fill="#fff"/></svg>', encoding="utf-8")
-    for name, size in (("icon-192.png", 192), ("icon-512.png", 512), ("apple-touch-icon.png", 180)):
-        (out / name).write_bytes(png(size))
+    for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+        shutil.copy(Path(__file__).with_name("assets") / name, out / name)
 
 def render(stories):
     data = json.dumps(stories, ensure_ascii=False).replace("<", "\\u003c")
