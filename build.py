@@ -93,7 +93,7 @@ def collect(get=fetch):
 def write_app_files(out):
     """Files that let people install the page to their home screen."""
     (out / "manifest.webmanifest").write_text(json.dumps({
-        "name": "Golf briefing", "short_name": "Golf", "start_url": "./", "scope": "./",
+        "name": "Golf briefing", "short_name": "GB", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#0d3b2a", "theme_color": "#0d3b2a",
         "icons": [
             {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
