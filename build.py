@@ -29,6 +29,37 @@ FEEDS = [
 ]
 PER_FEED = 12
 
+# Rule: the site is free and accessible to everyone, so stories from outlets that need a paid
+# subscription to read are never shown. To block another outlet, add its name and/or domain here.
+PAYWALLED_OUTLETS = {
+    "the times", "the sunday times", "times", "sunday times", "the telegraph", "telegraph", "the daily telegraph",
+    "financial times", "ft", "the wall street journal", "wall street journal", "wsj", "bloomberg",
+    "the athletic", "the new york times", "new york times", "the washington post", "washington post",
+    "barron's", "barrons", "the economist", "business insider", "golf digest", "golfweek",
+    "the scotsman", "the herald", "the herald scotland", "the irish times", "irish independent",
+    "the australian", "the sydney morning herald", "the age", "australian financial review",
+    "the courier-mail", "herald sun", "the daily telegraph australia", "nz herald", "the new zealand herald",
+    "south china morning post", "scmp", "the straits times", "nikkei asia", "business day", "mail & guardian",
+    "the sunday times golf", "golf+", "espn+",
+}
+PAYWALLED_DOMAINS = {
+    "thetimes.co.uk", "thetimes.com", "thesundaytimes.co.uk", "telegraph.co.uk", "ft.com", "wsj.com",
+    "bloomberg.com", "nytimes.com", "theathletic.com", "washingtonpost.com", "barrons.com", "economist.com",
+    "businessinsider.com", "golfdigest.com", "golfweek.usatoday.com", "scotsman.com", "heraldscotland.com",
+    "irishtimes.com", "independent.ie", "theaustralian.com.au", "smh.com.au", "theage.com.au", "afr.com",
+    "couriermail.com.au", "heraldsun.com.au", "dailytelegraph.com.au", "nzherald.co.nz", "scmp.com",
+    "straitstimes.com", "asia.nikkei.com", "businessday.co.za", "mg.co.za",
+}
+
+def is_paywalled(outlet, link, outlet_url=""):
+    if (outlet or "").strip().lower() in PAYWALLED_OUTLETS:
+        return True
+    for address in (link, outlet_url):
+        host = (urllib.parse.urlparse(address or "").hostname or "").lower()
+        if any(host == d or host.endswith("." + d) for d in PAYWALLED_DOMAINS):
+            return True
+    return False
+
 # A region tab shows only headlines that name a place or tour from that region (case matters).
 PLACES = {
     "USA": r"USA?\b|U\.S\.|United States|America[ns]?\b|USGA|LPGA(?! of)|PGA Tour(?! Champions| of| Americas)|Florida|California|Texas|Arizona|Georgia|Carolina|Hawaii|New York|Augusta|Pebble Beach|Sawgrass",
@@ -63,6 +94,9 @@ def parse(xml, region, source):
             when = parsedate_to_datetime(item.findtext("pubDate"))
             when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
+            continue
+        outlet_url = (item.find("source").get("url", "") if item.find("source") is not None else "")
+        if is_paywalled(outlet, link, outlet_url):
             continue
         if title and link.startswith("https://"):
             items.append(dict(r=region, h=title, o=outlet or "Source", u=link, t=when.timestamp()))
