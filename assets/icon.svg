@@ -20,18 +20,21 @@
   <circle cx="256" cy="256" r="140" fill="url(#ball)"/>
 <g stroke="#0d3b2a" stroke-linecap="round" stroke-linejoin="round" fill="none">
   <!-- legs: front leg straight, back leg up on toe -->
-  <path d="M252 258 L272 306 L274 354" stroke-width="22"/>
-  <path d="M244 258 L228 312 L208 348" stroke-width="22"/>
-  <!-- torso arched back through the finish -->
-  <path d="M262 184 L246 260" stroke-width="34"/>
-  <!-- arms folded up behind the head, club hanging down the back -->
-  <path d="M264 190 L292 160 L264 138" stroke-width="14"/>
-  <path d="M266 138 L190 196 L150 262" stroke-width="6"/>
-  <path d="M138 258 L160 270" stroke-width="12"/>
+  <path d="M252 258 L272 306 L274 354" stroke-width="21"/>
+  <path d="M245 258 L229 312 L211 347" stroke-width="21"/>
+  <path d="M203 344 L222 352" stroke-width="9"/>
+  <path d="M268 356 L290 356" stroke-width="9"/>
+  <!-- torso: broad chest tapering to the waist, arched back through the finish -->
+  <path d="M262 186 L255 222" stroke-width="36"/>
+  <path d="M255 222 L247 262" stroke-width="27"/>
+  <!-- arms folded up behind the head, shorter club hanging down the back -->
+  <path d="M266 192 L292 164 L266 140" stroke-width="13"/>
+  <path d="M266 140 L226 176 L200 208" stroke-width="5"/>
+  <path d="M190 214 L206 222" stroke-width="10"/>
   <!-- ground -->
-  <path d="M150 366 L352 366" stroke-width="5" opacity=".55"/>
+  <path d="M160 366 L352 366" stroke-width="5" opacity=".55"/>
 </g>
-<circle cx="270" cy="156" r="17" fill="#0d3b2a"/>
+<circle cx="271" cy="158" r="16" fill="#0d3b2a"/>
 <!-- ball flight toward the orbiting ball -->
-<path d="M318 150 Q350 140 372 142" stroke="#0d3b2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/>
+<path d="M318 152 Q350 142 372 143" stroke="#0d3b2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/>
 </svg>
