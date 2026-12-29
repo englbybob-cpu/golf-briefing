@@ -29,6 +29,17 @@ FEEDS = [
 ]
 PER_FEED = 12
 
+# Rule: free articles only. Stories from these subscription or sign-up outlets are left out.
+PAYWALLED = {name.casefold() for name in (
+    "The Times", "thetimes.com", "thetimes.co.uk", "The Sunday Times", "The Telegraph", "Telegraph",
+    "telegraph.co.uk", "Financial Times", "The Athletic", "The Athletic - The New York Times",
+    "The New York Times", "The Wall Street Journal", "WSJ", "Bloomberg", "Bloomberg.com",
+    "The Washington Post", "Los Angeles Times", "The Boston Globe", "Sports Business Journal",
+    "The Irish Times", "Irish Independent", "Business Post", "The Scotsman", "The Herald",
+    "The Australian", "Herald Sun", "The Courier Mail", "The Daily Telegraph", "The Advertiser",
+    "Australian Financial Review", "NZ Herald", "South China Morning Post", "Nikkei Asia",
+)}
+
 # A region tab shows only headlines that name a place or tour from that region (case matters).
 PLACES = {
     "USA": r"USA?\b|U\.S\.|United States|America[ns]?\b|USGA|LPGA(?! of)|PGA Tour(?! Champions| of| Americas)|Florida|California|Texas|Arizona|Georgia|Carolina|Hawaii|New York|Augusta|Pebble Beach|Sawgrass",
@@ -64,7 +75,7 @@ def parse(xml, region, source):
             when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
             continue
-        if title and link.startswith("https://"):
+        if title and link.startswith("https://") and outlet.casefold() not in PAYWALLED:
             items.append(dict(r=region, h=title, o=outlet or "Source", u=link, t=when.timestamp()))
     cutoff = (datetime.now(timezone.utc) - timedelta(days=8)).timestamp()
     items = [i for i in items if i["t"] >= cutoff]
