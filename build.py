@@ -103,6 +103,16 @@ def write_app_files(out):
     for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html"):
         shutil.copy(Path(__file__).with_name("assets") / name, out / name)
 
+SITE = "https://englbybob-cpu.github.io/golf-briefing/"
+
+def write_sitemap(out):
+    """Lists the pages for search engines."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    urls = "".join(f"<url><loc>{SITE}{page}</loc><lastmod>{today}</lastmod></url>" for page in ("",))
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+
 def render(stories):
     data = json.dumps(stories, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
@@ -117,3 +127,4 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(render(stories), encoding="utf-8")
     write_app_files(out)
+    write_sitemap(out)
