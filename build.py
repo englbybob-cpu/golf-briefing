@@ -23,7 +23,7 @@ FEEDS = [
     ("UK & Ireland", None, google("golf England OR Scotland OR Wales OR Ireland")),
     ("Europe", None, google('golf "DP World Tour" OR "Ladies European Tour"')),
     ("Asia", None, google('golf Japan OR Korea OR India OR Thailand OR "Asian Tour"')),
-    ("Thailand", None, google('"All Thailand Golf Tour" OR "Thailand golf" OR "Thai golfer"')),
+    ("Thailand", None, google('golf Thailand OR Thai')),
     ("Australasia", None, google('golf Australia OR "New Zealand"')),
     ("Africa", None, google('golf "South Africa" OR "Sunshine Tour" OR Kenya')),
 ]
