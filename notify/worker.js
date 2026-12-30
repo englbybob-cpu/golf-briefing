@@ -4,7 +4,7 @@ const ORIGIN = "https://englbybob-cpu.github.io";
 const REGIONS = ["Top","Equipment","Amateur","Senior","USA","UK & Ireland","Europe","Asia","Thailand","Australasia","Africa"];
 // Only real browser push services, so the Worker cannot be made to call other addresses.
 const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.apple\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
-const MAX_SUBS = 1000, PER_RUN = 40;
+const MAX_SUBS = 1000, PER_RUN = 11; // free plan: 50 database queries per run, up to 4 per person
 
 const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const enc = obj => b64(new TextEncoder().encode(JSON.stringify(obj)));
