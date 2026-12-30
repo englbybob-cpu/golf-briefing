@@ -25,3 +25,10 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      # A problem with alerts must never stop the news updating.
+      - name: Send alerts
+        continue-on-error: true
+        env:
+          PUSH_URL: ${{ vars.PUSH_URL }}
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+        run: node push/send.mjs

@@ -29,6 +29,9 @@ FEEDS = [
 ]
 PER_FEED = 12
 
+# Address of the Cloudflare Worker that handles alerts. While empty, the alerts menu stays hidden.
+PUSH_URL = ""
+
 # Rule: free articles only. Stories from these subscription or sign-up outlets are left out.
 PAYWALLED = {name.casefold() for name in (
     "The Times", "thetimes.com", "thetimes.co.uk", "The Sunday Times", "The Telegraph", "Telegraph",
@@ -141,7 +144,7 @@ def write_app_files(out):
             {"src": "icon-512.png?v=7", "sizes": "512x512", "type": "image/png"},
             {"src": "icon-512.png?v=7", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ]}), encoding="utf-8")
-    for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html"):
+    for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html", "sw.js"):
         shutil.copy(Path(__file__).with_name("assets") / name, out / name)
     shutil.copy(Path(__file__).with_name("store") / "feature-graphic.png", out / "share.png")
 
@@ -173,7 +176,8 @@ def render(stories):
     data = json.dumps(stories, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
     stamp = str(int(datetime.now(timezone.utc).timestamp()))
-    values = {"__UPDATED__": stamp, "__DATA__": data, "__LIST__": prerender(stories)}
+    values = {"__UPDATED__": stamp, "__DATA__": data, "__LIST__": prerender(stories),
+              "__PUSH_URL__": json.dumps(PUSH_URL.rstrip("/"))}
     # One pass, so text inside a headline is never treated as a placeholder.
     return re.sub("|".join(values), lambda m: values[m.group()], template)
 
@@ -186,3 +190,5 @@ if __name__ == "__main__":
     (out / "index.html").write_text(render(stories), encoding="utf-8")
     write_app_files(out)
     write_sitemap(out)
+    # Read by push/send.mjs; not published.
+    Path("stories.json").write_text(json.dumps(stories), encoding="utf-8")
