@@ -90,6 +90,36 @@ def fetch(url):
     with urllib.request.urlopen(request, timeout=20) as response:
         return response.read()
 
+FILLER = set("a an and as at by for from in is of on the to with after his her their".split())
+
+# Headlines that differ in any of these are different stories.
+TELLS = set("one two three four five six seven eight nine ten first second third fourth final men women ladies boys girls senior amateur".split())
+
+def words(title):
+    return {w for w in re.findall(r"\w+", title.casefold()) if w not in FILLER}
+
+def same_story(a, b):
+    x, y = words(a["h"]), words(b["h"])
+    shared = len(x & y)
+    tells = lambda w: {n for n in w if n.isdigit() or n in TELLS}
+    # Deliberately strict: it is better to show a story twice than to hide a different one.
+    return (shared >= 4 and shared / len(x | y) >= 0.7 and tells(x) == tells(y)
+            and abs(a["t"] - b["t"]) <= 3 * 86400)
+
+def merge_duplicates(stories):
+    """Gives repeats the first version's headline and link. Each keeps its region tab."""
+    kept, seen, out = [], set(), []
+    for story in stories:
+        first = next((k for k in kept if same_story(k, story)), None)
+        if first is None:
+            kept.append(story)
+        else:
+            story = dict(first, r=story["r"])
+        if (story["r"], story["h"]) not in seen:
+            seen.add((story["r"], story["h"]))
+            out.append(story)
+    return out
+
 def collect(get=fetch):
     stories = []
     for region, source, url in FEEDS:
@@ -99,7 +129,7 @@ def collect(get=fetch):
             stories += found
         except Exception as error:  # one broken feed must not stop the others
             print(f"FAILED {region} / {source or 'Google News'}: {error}")
-    return stories
+    return merge_duplicates(stories)
 
 def write_app_files(out):
     """Files that let people install the page to their home screen."""
@@ -113,6 +143,7 @@ def write_app_files(out):
         ]}), encoding="utf-8")
     for name in ("icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "privacy.html"):
         shutil.copy(Path(__file__).with_name("assets") / name, out / name)
+    shutil.copy(Path(__file__).with_name("store") / "feature-graphic.png", out / "share.png")
 
 SITE = "https://englbybob-cpu.github.io/golf-briefing/"
 
@@ -124,11 +155,27 @@ def write_sitemap(out):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
 
+def prerender(stories, limit=60):
+    """The newest headlines as plain HTML. The page script redraws the list when it runs."""
+    seen, rows = set(), []
+    for s in sorted(stories, key=lambda s: s["t"], reverse=True):
+        if s["h"] in seen:
+            continue
+        seen.add(s["h"])
+        when = datetime.fromtimestamp(s["t"], timezone.utc).strftime("%d %b %H:%M UTC")
+        rows.append(f'<article><p class="m">{html.escape(s["o"])} · {when}</p>'
+                    f'<a href="{html.escape(s["u"])}" target="_blank" rel="noopener"><h2>{html.escape(s["h"])}</h2></a></article>')
+        if len(rows) == limit:
+            break
+    return "".join(rows)
+
 def render(stories):
     data = json.dumps(stories, ensure_ascii=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("template.html").read_text(encoding="utf-8")
     stamp = str(int(datetime.now(timezone.utc).timestamp()))
-    return template.replace("__UPDATED__", stamp).replace("__DATA__", data)
+    values = {"__UPDATED__": stamp, "__DATA__": data, "__LIST__": prerender(stories)}
+    # One pass, so text inside a headline is never treated as a placeholder.
+    return re.sub("|".join(values), lambda m: values[m.group()], template)
 
 if __name__ == "__main__":
     stories = collect()
