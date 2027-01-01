@@ -39,12 +39,8 @@ button{font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 article{padding:16px 0;border-top:1px solid var(--line)}
 a{color:inherit;text-decoration:none}
-#ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9rem;font-variant-numeric:tabular-nums}
-#track{display:inline-block;padding-left:16px;animation:roll linear infinite}
-#track.paused{animation-play-state:paused}
-#track span{margin-right:32px}
-@keyframes roll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){#ticker{overflow-x:auto}#track{animation:none}#track .copy{display:none}}
+#ticker{overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 16px;font-size:.9rem;font-variant-numeric:tabular-nums}
+#ticker span{margin-right:32px}
 details{border-top:1px solid var(--line);padding:10px 0}
 summary{font-weight:600;cursor:pointer}
 details p{display:flex;flex-wrap:wrap;gap:8px}
@@ -100,12 +96,29 @@ input,select{font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(
   button,summary,select{cursor:pointer}
   article:hover{border-color:var(--acc)}
 }
+/* navigation */
+button,select,input,.pill,summary{min-height:44px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center}
+summary{line-height:44px;min-height:0}
+#shortcuts{display:flex;gap:8px;margin-bottom:8px}
+#shortcuts button{flex:1;padding:6px 4px;font-weight:600;color:var(--acc)}
+#regions nav button{flex:none}
+#nav .sep{align-self:stretch;border-left:2px solid var(--line);margin:4px 2px}
+#regions{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+#regions nav{margin:0}
+#menu,#list,#hub,#tools{scroll-margin-top:130px}
+#more{display:block;width:100%;margin:4px 0 12px;font-weight:600}
+#top{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--acc);color:var(--on);box-shadow:0 2px 8px #0004}
+#top[hidden]{display:none}
+@media (max-width:899px){#side{display:contents}#regions{margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line)}}
+@media (min-width:900px){#side{align-self:stretch}#shortcuts{display:none}#nav .sep{flex-basis:100%;border-left:0;border-top:2px solid var(--line);margin:0}}
 </style>
 </head>
 <body>
-<div id="ticker" aria-label="Tour scores, tap to pause">Loading scores…</div>
+<div id="ticker" aria-label="Tour scores, swipe to see more">Loading scores…</div>
 <header><div><h1>Golf briefing</h1><p class="m" id="updated"></p><p class="m" id="inst" hidden></p></div></header>
-<main><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.pgatour.com/leaderboard" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p><h3>Amateur golf</h3><p><a class="pill" href="https://www.amateurgolf.com/tournament-scores" target="_blank" rel="noopener">Amateur tournament scores</a><a class="pill" href="https://www.randa.org/championships" target="_blank" rel="noopener">R&amp;A amateur championships</a></p><h3>Senior golf</h3><p><a class="pill" href="https://www.pgatour.com/pgatour-champions/leaderboard" target="_blank" rel="noopener">PGA Tour Champions</a><a class="pill" href="https://www.flashscore.com/golf/champions-tour/" target="_blank" rel="noopener">Champions Tour on Flashscore</a><a class="pill" href="https://legendstour.com/" target="_blank" rel="noopener">Legends Tour website</a><a class="pill" href="https://pga.or.jp/tournament/seniortour" target="_blank" rel="noopener">Japan Senior Tour (in Japanese)</a><a class="pill" href="https://www.thaiseniorpga.com/" target="_blank" rel="noopener">Thai Senior PGA website</a></p></details><details><summary>Golf on Instagram</summary><h3>Tours</h3><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/pgatourchampions/" target="_blank" rel="noopener">PGA Tour Champions</a><a class="pill" href="https://www.instagram.com/golflegendstour/" target="_blank" rel="noopener">Legends Tour</a><a class="pill" href="https://www.instagram.com/japangolftour/" target="_blank" rel="noopener">Japan Golf Tour</a><a class="pill" href="https://www.instagram.com/allthailandtour/" target="_blank" rel="noopener">All Thailand Golf Tour</a><a class="pill" href="https://www.instagram.com/sunshinetourworld/" target="_blank" rel="noopener">Sunshine Tour</a></p><h3>Big events</h3><p><a class="pill" href="https://www.instagram.com/themasters/" target="_blank" rel="noopener">The Masters</a><a class="pill" href="https://www.instagram.com/theopen/" target="_blank" rel="noopener">The Open</a><a class="pill" href="https://www.instagram.com/therydercup/" target="_blank" rel="noopener">Ryder Cup</a><a class="pill" href="https://www.instagram.com/thesolheimcup/" target="_blank" rel="noopener">Solheim Cup</a></p><h3>Governing bodies</h3><p><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a><a class="pill" href="https://www.instagram.com/england.golf/" target="_blank" rel="noopener">England Golf</a><a class="pill" href="https://www.instagram.com/pga/" target="_blank" rel="noopener">PGA of America</a><a class="pill" href="https://www.instagram.com/pgaofaustralia/" target="_blank" rel="noopener">PGA of Australia</a></p><h3>Equipment</h3><p><a class="pill" href="https://www.instagram.com/titleist/" target="_blank" rel="noopener">Titleist</a><a class="pill" href="https://www.instagram.com/taylormadegolf/" target="_blank" rel="noopener">TaylorMade</a><a class="pill" href="https://www.instagram.com/callawaygolf/" target="_blank" rel="noopener">Callaway</a><a class="pill" href="https://www.instagram.com/pingtour/" target="_blank" rel="noopener">PING</a><a class="pill" href="https://www.instagram.com/cobragolf/" target="_blank" rel="noopener">Cobra</a><a class="pill" href="https://www.instagram.com/srixongolf/" target="_blank" rel="noopener">Srixon</a></p><h3>Clothing</h3><p><a class="pill" href="https://www.instagram.com/footjoyeurope/" target="_blank" rel="noopener">FootJoy (Europe)</a><a class="pill" href="https://www.instagram.com/gfore/" target="_blank" rel="noopener">G/FORE</a><a class="pill" href="https://www.instagram.com/malbongolfclub/" target="_blank" rel="noopener">Malbon Golf</a></p><h3>News and magazines</h3><p><a class="pill" href="https://www.instagram.com/golfmonthly/" target="_blank" rel="noopener">Golf Monthly</a><a class="pill" href="https://www.instagram.com/golfdigest/" target="_blank" rel="noopener">Golf Digest</a><a class="pill" href="https://www.instagram.com/golf_com/" target="_blank" rel="noopener">GOLF.com</a></p><h3>Coaching and shows</h3><p><a class="pill" href="https://www.instagram.com/meandmygolf/" target="_blank" rel="noopener">Me And My Golf</a><a class="pill" href="https://www.instagram.com/therickshielsgolfshow/" target="_blank" rel="noopener">Rick Shiels Golf Show</a></p></details><details><summary>Fantasy golf</summary><p><a class="pill" href="https://www.caddytrader.com/" target="_blank" rel="noopener">CaddyTrader</a></p></details><details><summary>World rankings</summary><p><a class="pill" href="https://www.owgr.com/current-world-ranking" target="_blank" rel="noopener">Men's world ranking</a><a class="pill" href="https://www.lpga.com/stats-and-rankings/rolex/rolex-womens-world-golf-rankings" target="_blank" rel="noopener">Women's world ranking</a><a class="pill" href="https://www.wagr.com/mens-ranking" target="_blank" rel="noopener">Men's amateur ranking</a><a class="pill" href="https://www.wagr.com/womens-ranking" target="_blank" rel="noopener">Women's amateur ranking</a></p></details><div id="side"><section id="regions"><h2>Regions</h2><nav id="nav" aria-label="Filters"></nav></section><section id="rules"><h2>Rules</h2><p><a class="pill" href="https://www.randa.org/en/rog/the-rules-of-golf" target="_blank" rel="noopener">R&amp;A Rules of Golf</a><a class="pill" href="https://www.randa.org/en/rules/rules-hub" target="_blank" rel="noopener">R&amp;A Rules Hub</a><a class="pill" href="https://www.usga.org/rules-hub.html" target="_blank" rel="noopener">USGA Rules Hub</a></p></section><section id="tools" aria-label="Search and custom selections"><h2>Search headlines</h2><input id="q" type="search" placeholder="Search headlines" aria-label="Search headlines"><div class="row"><select id="range" aria-label="Time range"><option value="all">Any time</option><option value="day">Last 24 hours</option><option value="three">Last 3 days</option></select><select id="src" aria-label="Source"><option value="">All sources</option></select></div><div class="row"><input id="fin" placeholder="Follow a player or event" aria-label="Follow a player or event"><button id="fadd" type="button">Follow</button></div><div class="row" id="chips"></div><div class="row"><button id="mine" type="button" aria-pressed="false">Only my follows</button><button id="copy" type="button">Copy link</button></div><p class="m" id="count"></p></section></div><section id="money"></section><div id="list">__LIST__</div></main>
+<main><details><summary>Live leaderboards</summary><p><a class="pill" href="https://www.pgatour.com/leaderboard" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.flashscore.com/golf/" target="_blank" rel="noopener">All golf</a><a class="pill" href="https://www.flashscore.com/golf/dp-world-tour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.flashscore.com/golf/asian-tour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.flashscore.com/golf/japan-golf-tour/" target="_blank" rel="noopener">Japan Tour</a><a class="pill" href="https://www.flashscore.co.uk/golf/pga-tour-of-australasia/" target="_blank" rel="noopener">Australasia</a></p><h3>Amateur golf</h3><p><a class="pill" href="https://www.amateurgolf.com/tournament-scores" target="_blank" rel="noopener">Amateur tournament scores</a><a class="pill" href="https://www.randa.org/championships" target="_blank" rel="noopener">R&amp;A amateur championships</a></p><h3>Senior golf</h3><p><a class="pill" href="https://www.pgatour.com/pgatour-champions/leaderboard" target="_blank" rel="noopener">PGA Tour Champions</a><a class="pill" href="https://www.flashscore.com/golf/champions-tour/" target="_blank" rel="noopener">Champions Tour on Flashscore</a><a class="pill" href="https://legendstour.com/" target="_blank" rel="noopener">Legends Tour website</a><a class="pill" href="https://pga.or.jp/tournament/seniortour" target="_blank" rel="noopener">Japan Senior Tour (in Japanese)</a><a class="pill" href="https://www.thaiseniorpga.com/" target="_blank" rel="noopener">Thai Senior PGA website</a></p></details><details><summary>Golf on Instagram</summary><h3>Tours</h3><p><a class="pill" href="https://www.instagram.com/pgatour/" target="_blank" rel="noopener">PGA Tour</a><a class="pill" href="https://www.instagram.com/dpworldtour/" target="_blank" rel="noopener">DP World Tour</a><a class="pill" href="https://www.instagram.com/lpga_tour/" target="_blank" rel="noopener">LPGA</a><a class="pill" href="https://www.instagram.com/letgolf/" target="_blank" rel="noopener">Ladies European Tour</a><a class="pill" href="https://www.instagram.com/livgolf_league/" target="_blank" rel="noopener">LIV Golf</a><a class="pill" href="https://www.instagram.com/asiantour/" target="_blank" rel="noopener">Asian Tour</a><a class="pill" href="https://www.instagram.com/pgatourchampions/" target="_blank" rel="noopener">PGA Tour Champions</a><a class="pill" href="https://www.instagram.com/golflegendstour/" target="_blank" rel="noopener">Legends Tour</a><a class="pill" href="https://www.instagram.com/japangolftour/" target="_blank" rel="noopener">Japan Golf Tour</a><a class="pill" href="https://www.instagram.com/allthailandtour/" target="_blank" rel="noopener">All Thailand Golf Tour</a><a class="pill" href="https://www.instagram.com/sunshinetourworld/" target="_blank" rel="noopener">Sunshine Tour</a></p><h3>Big events</h3><p><a class="pill" href="https://www.instagram.com/themasters/" target="_blank" rel="noopener">The Masters</a><a class="pill" href="https://www.instagram.com/theopen/" target="_blank" rel="noopener">The Open</a><a class="pill" href="https://www.instagram.com/therydercup/" target="_blank" rel="noopener">Ryder Cup</a><a class="pill" href="https://www.instagram.com/thesolheimcup/" target="_blank" rel="noopener">Solheim Cup</a></p><h3>Governing bodies</h3><p><a class="pill" href="https://www.instagram.com/therandagolf/" target="_blank" rel="noopener">The R&amp;A</a><a class="pill" href="https://www.instagram.com/usga/" target="_blank" rel="noopener">USGA</a><a class="pill" href="https://www.instagram.com/england.golf/" target="_blank" rel="noopener">England Golf</a><a class="pill" href="https://www.instagram.com/pga/" target="_blank" rel="noopener">PGA of America</a><a class="pill" href="https://www.instagram.com/pgaofaustralia/" target="_blank" rel="noopener">PGA of Australia</a></p><h3>Equipment</h3><p><a class="pill" href="https://www.instagram.com/titleist/" target="_blank" rel="noopener">Titleist</a><a class="pill" href="https://www.instagram.com/taylormadegolf/" target="_blank" rel="noopener">TaylorMade</a><a class="pill" href="https://www.instagram.com/callawaygolf/" target="_blank" rel="noopener">Callaway</a><a class="pill" href="https://www.instagram.com/pingtour/" target="_blank" rel="noopener">PING</a><a class="pill" href="https://www.instagram.com/cobragolf/" target="_blank" rel="noopener">Cobra</a><a class="pill" href="https://www.instagram.com/srixongolf/" target="_blank" rel="noopener">Srixon</a></p><h3>Clothing</h3><p><a class="pill" href="https://www.instagram.com/footjoyeurope/" target="_blank" rel="noopener">FootJoy (Europe)</a><a class="pill" href="https://www.instagram.com/gfore/" target="_blank" rel="noopener">G/FORE</a><a class="pill" href="https://www.instagram.com/malbongolfclub/" target="_blank" rel="noopener">Malbon Golf</a></p><h3>News and magazines</h3><p><a class="pill" href="https://www.instagram.com/golfmonthly/" target="_blank" rel="noopener">Golf Monthly</a><a class="pill" href="https://www.instagram.com/golfdigest/" target="_blank" rel="noopener">Golf Digest</a><a class="pill" href="https://www.instagram.com/golf_com/" target="_blank" rel="noopener">GOLF.com</a></p><h3>Coaching and shows</h3><p><a class="pill" href="https://www.instagram.com/meandmygolf/" target="_blank" rel="noopener">Me And My Golf</a><a class="pill" href="https://www.instagram.com/therickshielsgolfshow/" target="_blank" rel="noopener">Rick Shiels Golf Show</a></p></details><details><summary>Fantasy golf</summary><p><a class="pill" href="https://www.caddytrader.com/" target="_blank" rel="noopener">CaddyTrader</a></p></details><details><summary>World rankings</summary><p><a class="pill" href="https://www.owgr.com/current-world-ranking" target="_blank" rel="noopener">Men's world ranking</a><a class="pill" href="https://www.lpga.com/stats-and-rankings/rolex/rolex-womens-world-golf-rankings" target="_blank" rel="noopener">Women's world ranking</a><a class="pill" href="https://www.wagr.com/mens-ranking" target="_blank" rel="noopener">Men's amateur ranking</a><a class="pill" href="https://www.wagr.com/womens-ranking" target="_blank" rel="noopener">Women's amateur ranking</a></p></details><div id="side"><section id="regions"><div id="shortcuts"><button type="button" data-go="Live leaderboards">Leaderboards</button><button type="button" data-go="World rankings">Rankings</button><button type="button" data-go="search">Search</button></div><h2>Regions and topics</h2><nav id="nav" aria-label="Filters"></nav></section><section id="rules"><h2>Rules</h2><p><a class="pill" href="https://www.randa.org/en/rog/the-rules-of-golf" target="_blank" rel="noopener">R&amp;A Rules of Golf</a><a class="pill" href="https://www.randa.org/en/rules/rules-hub" target="_blank" rel="noopener">R&amp;A Rules Hub</a><a class="pill" href="https://www.usga.org/rules-hub.html" target="_blank" rel="noopener">USGA Rules Hub</a></p></section><section id="tools" aria-label="Search and custom selections"><h2>Search headlines</h2><input id="q" type="search" placeholder="Search headlines" aria-label="Search headlines"><div class="row"><select id="range" aria-label="Time range"><option value="all">Any time</option><option value="day">Last 24 hours</option><option value="three">Last 3 days</option></select><select id="src" aria-label="Source"><option value="">All sources</option></select></div><div class="row"><input id="fin" placeholder="Follow a player or event" aria-label="Follow a player or event"><button id="fadd" type="button">Follow</button></div><div class="row" id="chips"></div><div class="row"><button id="mine" type="button" aria-pressed="false">Only my follows</button><button id="copy" type="button">Copy link</button></div><p class="m" id="count"></p></section></div><section id="money"></section><div id="list">__LIST__</div></main>
+<button id="top" type="button" hidden>↑ Top</button>
 <p class="m" style="text-align:center;padding:8px 16px 32px"><a href="privacy.html">Privacy</a></p>
 <script>
 const D=__DATA__;
@@ -150,7 +163,7 @@ function money(r){
     for(const [name,url] of list){const a=el("a",name,"pill");a.href=url;a.target="_blank";a.rel="noopener";p.append(a)}
     box.append(p);
   }
-  if(!any)box.append(el("p","Pick a region above to see its money lists, mini tours and rankings.","m"));
+  if(!any)box.append(el("p","Pick a country or area above to see its money lists, mini tours and rankings.","m"));
 }
 /* one tidy menu: a single collapsed row with tabs instead of many stacked headings */
 (()=>{
@@ -160,13 +173,13 @@ function money(r){
   const pick=b=>{for(const x of bar.children){const on=x===b;x.setAttribute("aria-pressed",on);x._n.hidden=!on}};
   const add=(label,node)=>{const b=el("button",label);b.type="button";b._n=node;node.hidden=true;b.onclick=()=>pick(b);bar.append(b);panels.append(node)};
   const mon=document.getElementById("money");
-  add("This region",mon);
   for(const d of [...main.querySelectorAll(":scope > details")]){
     const div=el("div");
     div.append(...[...d.childNodes].filter(n=>n.nodeName!=="SUMMARY"));
     add(d.querySelector("summary").textContent,div);
     d.remove();
   }
+  add("This region",mon);
   hub.append(bar,panels);
   document.getElementById("tools").after(hub);
   pick(bar.firstChild);
@@ -182,7 +195,9 @@ const store={
   get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 };
-const REGIONS=["All",...new Set(D.map(d=>d.r))];
+const TOPICS=["Equipment","Amateur","Senior"],LABEL={Top:"Major outlets"};
+const FOUND=[...new Set(D.map(d=>d.r))];
+const REGIONS=["All",...FOUND.filter(r=>!TOPICS.includes(r)),...FOUND.filter(r=>TOPICS.includes(r))];
 const SOURCES=[...new Set(D.map(d=>d.o))].sort((a,b)=>a.localeCompare(b));
 const AGE={day:86400,three:259200};
 let follows=store.get("golf-follows",[]);
@@ -224,9 +239,13 @@ function addFollow(){
   if(!follows.some(f=>f.toLowerCase()===v.toLowerCase())){follows.push(v);store.set("golf-follows",follows)}
   $("fin").value="";chips();S.mine=true;show();
 }
+const PAGE=30;
+let limit=PAGE,shownKey="";
 function show(){
   money(S.r);
   sync();
+  const key=JSON.stringify(S);
+  if(key!==shownKey){shownKey=key;limit=PAGE}
   const q=S.q.trim().toLowerCase(),now=Date.now()/1000,keys=follows.map(f=>f.toLowerCase());
   const seen=new Set();
   const items=D.filter(d=>(S.r==="All"||d.r===S.r)
@@ -235,7 +254,7 @@ function show(){
       &&(!q||d.h.toLowerCase().includes(q)||d.o.toLowerCase().includes(q))
       &&(!S.mine||keys.some(k=>d.h.toLowerCase().includes(k))))
     .sort((a,b)=>b.t-a.t).filter(d=>!seen.has(d.h)&&seen.add(d.h));
-  const rows=items.map(d=>{
+  const rows=items.slice(0,limit).map(d=>{
     const a=el("article"),l=el("a"),h=el("h2",d.h);
     l.href=d.u;l.target="_blank";l.rel="noopener";l.append(h);
     const meta=el("p",d.o+" · "+when(d.t),"m");
@@ -244,12 +263,26 @@ function show(){
     return a;
   });
   if(!rows.length)rows.push(el("p",S.mine&&!follows.length?"Add a player or event above to follow, then only their headlines show here.":"No headlines match these choices.","m"));
+  if(items.length>limit){
+    const more=el("button","Show more ("+(items.length-limit)+" left)");
+    more.id="more";more.type="button";more.onclick=()=>{limit+=PAGE;show()};
+    rows.push(more);
+  }
   list.replaceChildren(...rows);
   $("count").textContent=items.length+(items.length===1?" headline":" headlines");
-  for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===S.r);
+  for(const b of nav.querySelectorAll("button")){
+    const on=b.dataset.r===S.r;b.setAttribute("aria-pressed",on);
+    if(on)nav.scrollLeft+=b.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-b.offsetWidth)/2;
+  }
   $("mine").setAttribute("aria-pressed",S.mine);
 }
-for(const r of REGIONS){const b=el("button",r);b.onclick=()=>{S.r=r;show()};nav.append(b)}
+let divided=false;
+for(const r of REGIONS){
+  if(!divided&&TOPICS.includes(r)){nav.append(el("span","","sep"));divided=true}
+  const b=el("button",LABEL[r]||r);b.type="button";b.dataset.r=r;
+  b.onclick=()=>{S.r=r;show();if($("list").getBoundingClientRect().top<0)$("list").scrollIntoView()};
+  nav.append(b);
+}
 for(const o of SOURCES){const x=el("option",o);x.value=o;$("src").append(x)}
 $("q").value=S.q;$("range").value=S.range;$("src").value=S.src;
 $("q").oninput=e=>{S.q=e.target.value;show()};
@@ -263,6 +296,14 @@ $("copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);b.textContent="Link copied"}catch{b.textContent="Copy from address bar"}
   setTimeout(()=>{b.textContent="Copy link"},2000);
 };
+for(const b of $("shortcuts").children)b.onclick=()=>{
+  menu.open=true;
+  if(b.dataset.go==="search"){$("tools").scrollIntoView();$("q").focus({preventScroll:true});return}
+  const tab=[...$("hub").querySelectorAll(".tabs button")].find(x=>x.textContent===b.dataset.go);
+  $("hub").open=true;tab.click();$("hub").scrollIntoView();
+};
+$("top").onclick=()=>scrollTo({top:0});
+addEventListener("scroll",()=>{$("top").hidden=scrollY<800},{passive:true});
 chips();show();
 if(S.q||S.src||S.mine||S.range!=="all")menu.open=true;
 const TOURS={pga:"PGA Tour",eur:"DP World Tour",lpga:"LPGA",liv:"LIV","champions-tour":"Champions",ntw:"Korn Ferry"};
@@ -293,11 +334,9 @@ async function scores(){
   const text=lines.map(l=>l.text).join("|");
   if(box.dataset.text===text)return;
   box.dataset.text=text;
-  const track=el("div");track.id="track";
-  for(const copy of [false,true])for(const l of lines)track.append(el("span",l.text,copy?"copy":""));
-  box.replaceChildren(track);
-  track.style.animationDuration=Math.max(20,track.scrollWidth/2/60)+"s";
-  box.onclick=()=>track.classList.toggle("paused");
+  const left=box.scrollLeft;
+  box.replaceChildren(...lines.map(l=>el("span",l.text)));
+  box.scrollLeft=left;
 }
 scores();setInterval(scores,60000);
 (()=>{const h=document.getElementById("inst");
